@@ -64,11 +64,10 @@ function buildChartData(
       label: new Intl.DateTimeFormat(
         undefined,
         isHourly
-          ? { hour: "numeric", timeZone: "UTC" }
+          ? { hour: "numeric", minute: "2-digit" }
           : {
               month: "short",
               day: "numeric",
-              timeZone: "UTC",
             },
       ).format(timestamp),
       avgResponseTime: point?.avgResponseTime ?? null,
@@ -89,8 +88,33 @@ function formatChartTime(timestamp: number | undefined, range: AnalyticsRange) {
   return new Intl.DateTimeFormat(undefined, {
     month: "short",
     day: "numeric",
-    ...(range === "24h" ? { hour: "numeric" as const } : {}),
+    ...(range === "24h"
+      ? { hour: "numeric" as const, minute: "2-digit" as const }
+      : {}),
   }).format(timestamp);
+}
+
+function formatOutcomeBucketTime(
+  timestamp: number | undefined,
+  range: AnalyticsRange,
+) {
+  if (timestamp === undefined || !Number.isFinite(timestamp)) {
+    return "";
+  }
+
+  if (range !== "24h") {
+    return formatChartTime(timestamp, range);
+  }
+
+  const formatter = new Intl.DateTimeFormat(undefined, {
+    month: "short",
+    day: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+    timeZoneName: "short",
+  });
+
+  return `${formatter.format(timestamp)} – ${formatter.format(timestamp + 60 * 60 * 1000)}`;
 }
 
 function formatCheckTime(timestamp: number | undefined) {
@@ -320,7 +344,10 @@ function MonitorAnalyticsCharts({
 
               <Tooltip
                 labelFormatter={(_, payload) =>
-                  formatChartTime(payload?.[0]?.payload?.timestamp, range)
+                  formatOutcomeBucketTime(
+                    payload?.[0]?.payload?.timestamp,
+                    range,
+                  )
                 }
                 contentStyle={tooltipContentStyle}
               />
