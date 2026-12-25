@@ -93,6 +93,14 @@ export const partialUpdateMonitor = asyncWrapper(
 export const deleteMonitor = asyncWrapper(
   async (req: Request, res: Response) => {
     const { id } = req.params;
+
+    if (typeof id !== "string" || !mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid monitor ID",
+      });
+    }
+
     const monitor = await Monitor.findOneAndDelete({
       _id: id,
       userId: req.user?._id,
@@ -103,6 +111,12 @@ export const deleteMonitor = asyncWrapper(
         message: "Monitor not found",
       });
     }
+
+    await Check.deleteMany({
+      monitorId: monitor._id,
+      userId: req.user?._id,
+    });
+
     res.status(200).json({
       success: true,
       message: "Monitor deleted successfully",
