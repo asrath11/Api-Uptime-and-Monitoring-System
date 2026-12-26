@@ -265,7 +265,8 @@ export const analyticsMonitor = asyncWrapper(
       ]),
     ]);
     const responseChecks = latestResponseChecks.reverse();
-    const responseChecksTruncated = (summary[0]?.count ?? 0) > responseChecks.length;
+    const responseChecksTruncated =
+      (summary[0]?.count ?? 0) > responseChecks.length;
 
     res.status(200).json({
       success: true,

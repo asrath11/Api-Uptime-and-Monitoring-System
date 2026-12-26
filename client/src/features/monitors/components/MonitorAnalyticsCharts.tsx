@@ -200,8 +200,8 @@ function MonitorAnalyticsCharts({
                     }
                     tickCount={5}
                     minTickGap={32}
-                    tickLine={false}
-                    axisLine={false}
+                    tickLine={true}
+                    axisLine={true}
                     tick={axisTickStyle}
                     padding={{ left: 4, right: 4 }}
                     fontSize={11}
@@ -209,8 +209,8 @@ function MonitorAnalyticsCharts({
 
                   <YAxis
                     width={48}
-                    tickLine={false}
-                    axisLine={false}
+                    tickLine={true}
+                    axisLine={true}
                     tick={axisTickStyle}
                     tickFormatter={(value) => `${value} ms`}
                     domain={[0, "auto"]}
