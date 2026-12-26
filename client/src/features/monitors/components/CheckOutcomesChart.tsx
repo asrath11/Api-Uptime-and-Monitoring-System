@@ -80,7 +80,7 @@ export function CheckOutcomesChart({
               }
               contentStyle={tooltipContentStyle}
             />
-            <Legend wrapperStyle={{ fontSize: 12 }} />
+            <Legend wrapperStyle={{ fontSize: 13 }} />
             <Bar
               dataKey="successful"
               name="Successful"
