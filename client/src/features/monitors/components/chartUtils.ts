@@ -82,12 +82,10 @@ export function buildChartData(
         ? new Date(timestamp).toLocaleTimeString([], {
             hour: "numeric",
             minute: "2-digit",
-            timeZone: "UTC",
           })
         : new Date(timestamp).toLocaleDateString([], {
             month: "short",
             day: "numeric",
-            timeZone: "UTC",
           }),
 
       avgResponseTime: point?.avgResponseTime ?? null,
