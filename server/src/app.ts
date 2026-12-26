@@ -10,27 +10,13 @@ import { errorHandler } from "@/middleware/error.middleware.js";
 
 export const app = express();
 
-// CORS is restricted to configured client origins while allowing requests with no origin, such as health checks.
-const allowedOrigins = (
-  process.env.CLIENT_ORIGIN || "http://localhost:5173,http://127.0.0.1:5173"
-)
-  .split(",")
-  .map((origin) => origin.trim())
-  .filter(Boolean);
-
 app.use(
   cors({
-    origin(origin, callback) {
-      if (!origin || allowedOrigins.includes(origin)) {
-        callback(null, true);
-        return;
-      }
-
-      callback(new Error("Origin is not allowed by CORS"));
-    },
+    origin: process.env.CLIENT_ORIGIN || "http://localhost:5173",
     credentials: true,
   }),
 );
+
 app.use(express.json());
 app.use(cookieParser());
 app.use(morgan("dev"));
