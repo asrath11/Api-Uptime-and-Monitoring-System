@@ -11,7 +11,9 @@ import { errorHandler } from "@/middleware/error.middleware.js";
 export const app = express();
 
 // CORS is restricted to configured client origins while allowing requests with no origin, such as health checks.
-const allowedOrigins = (process.env.CLIENT_ORIGIN || "http://localhost:5173,http://127.0.0.1:5173")
+const allowedOrigins = (
+  process.env.CLIENT_ORIGIN || "http://localhost:5173,http://127.0.0.1:5173"
+)
   .split(",")
   .map((origin) => origin.trim())
   .filter(Boolean);
@@ -46,7 +48,7 @@ app.use("/api/monitors", monitorRouter);
 app.use("/api", checkRouter);
 
 // 404 handler
-app.use((req, res) => {
+app.use((_, res) => {
   res.status(404).json({
     success: false,
     message: "Route not found",
