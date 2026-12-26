@@ -60,7 +60,7 @@ export function CheckOutcomesChart({
             <XAxis
               dataKey="label"
               tickLine={false}
-              axisLine={false}
+              axisLine={true}
               tick={axisTickStyle}
               minTickGap={24}
               interval="preserveStartEnd"
@@ -69,17 +69,14 @@ export function CheckOutcomesChart({
             <YAxis
               allowDecimals={false}
               tickLine={false}
-              axisLine={false}
+              axisLine={true}
               tick={axisTickStyle}
               width={35}
               fontSize={11}
             />
             <Tooltip
               labelFormatter={(_, payload) =>
-                formatOutcomeBucketTime(
-                  payload?.[0]?.payload?.timestamp,
-                  range,
-                )
+                formatOutcomeBucketTime(payload?.[0]?.payload?.timestamp, range)
               }
               contentStyle={tooltipContentStyle}
             />
