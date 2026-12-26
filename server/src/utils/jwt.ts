@@ -9,6 +9,7 @@ export const generateToken = (
   remember = true,
 ): string => {
   const token = jwt.sign({ userId }, JWT_SECRET, { expiresIn: JWT_EXPIRES_IN } as SignOptions);
+  // The HTTP-only cookie prevents browser JavaScript from reading the token; its lifetime is either persistent or session-only.
   res.cookie("jwt", token, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",

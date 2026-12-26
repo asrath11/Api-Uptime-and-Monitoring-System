@@ -50,6 +50,7 @@ export const createCheck = asyncWrapper(async (req: Request, res: Response) => {
   });
 
   if (outcome.status !== "RATE_LIMITED") {
+    // A 429 response does not replace the monitor's last known UP/DOWN state.
     monitor.currentStatus = outcome.status;
   }
 

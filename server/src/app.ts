@@ -10,7 +10,7 @@ import { errorHandler } from "@/middleware/error.middleware.js";
 
 export const app = express();
 
-// Middleware
+// CORS is restricted to configured client origins while allowing requests with no origin, such as health checks.
 const allowedOrigins = (process.env.CLIENT_ORIGIN || "http://localhost:5173,http://127.0.0.1:5173")
   .split(",")
   .map((origin) => origin.trim())
@@ -33,7 +33,7 @@ app.use(express.json());
 app.use(cookieParser());
 app.use(morgan("dev"));
 
-// Routes
+// Feature routers keep authentication, monitor, and manual check endpoints separated.
 app.get("/api/health", (req, res) => {
   res.status(200).json({
     success: true,

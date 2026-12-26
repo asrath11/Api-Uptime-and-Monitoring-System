@@ -29,6 +29,7 @@ function buildChartData(
   trend: MonitorAnalytics["trend"],
   range: AnalyticsRange,
 ) {
+  // Chart buckets are aligned to UTC boundaries and missing buckets are filled with zero so gaps remain visible.
   const isHourly = range === "24h";
   const bucketMilliseconds = isHourly ? 60 * 60 * 1000 : 24 * 60 * 60 * 1000;
 

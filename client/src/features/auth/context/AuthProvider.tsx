@@ -23,6 +23,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     let active = true
 
+    // Restore the signed-in user from the HTTP-only cookie before protecting or redirecting client routes.
     getCurrentUser()
       .then((currentUser) => {
         if (active) setUser(currentUser)

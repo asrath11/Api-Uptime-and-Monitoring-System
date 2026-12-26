@@ -10,6 +10,7 @@ export function startMonitorScheduler() {
       try {
         const now = new Date();
 
+        // MongoDB applies each monitor's own interval in the query, including monitors that have never been checked.
         const monitors = await Monitor.find({
           isPaused: { $ne: true },
           $or: [
@@ -50,6 +51,7 @@ export function startMonitorScheduler() {
             });
 
             if (outcome.status !== "RATE_LIMITED") {
+              // Preserve the last UP/DOWN result when the target returns HTTP 429.
               activeMonitor.currentStatus = outcome.status;
             }
 

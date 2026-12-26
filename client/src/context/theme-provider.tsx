@@ -4,6 +4,7 @@ import { ThemeContext, type Theme } from '@/context/theme-context'
 const STORAGE_KEY = 'pulsewatch-theme'
 
 function readTheme(): Theme {
+  // Local storage makes the selected theme persist across browser refreshes.
   return window.localStorage.getItem(STORAGE_KEY) === 'dark' ? 'dark' : 'light'
 }
 

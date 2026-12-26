@@ -28,6 +28,7 @@ export async function performApiCheck(
 
     statusCode = response.status;
 
+    // A 429 response is recorded separately because the target is reachable but is limiting requests.
     if (response.status === 429) {
       status = "RATE_LIMITED";
       error = "Target API rate limit reached";

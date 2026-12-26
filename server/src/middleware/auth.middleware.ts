@@ -19,6 +19,7 @@ declare global {
 
 export const requireAuth = asyncWrapper(
   async (req: Request, res: Response, next: NextFunction) => {
+    // Authentication is verified here once, before protected controllers read req.user.
     const token = req.cookies.jwt;
 
     if (!token) {

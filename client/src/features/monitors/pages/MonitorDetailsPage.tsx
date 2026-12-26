@@ -62,6 +62,7 @@ export default function MonitorDetailsPage() {
       return;
     }
     try {
+      // Monitor configuration and analytics are loaded together so a single refresh updates the page consistently.
       const [monitorResult, analyticsResult] = await Promise.all([
         getMonitor(monitorId),
         getMonitorAnalytics(monitorId, analyticsRange),

@@ -38,6 +38,7 @@ const userSchema = new Schema<IAuth>(
 );
 
 userSchema.pre("save", async function () {
+  // Hash only when the password changes so password saves do not replace an existing hash unnecessarily.
   if (!this.isModified("password")) {
     return;
   }

@@ -112,6 +112,7 @@ export const deleteMonitor = asyncWrapper(
       });
     }
 
+    // The monitor and its historical check records are deleted together to avoid orphaned analytics data.
     await Check.deleteMany({
       monitorId: monitor._id,
       userId: req.user?._id,
@@ -135,6 +136,7 @@ export const analyticsMonitor = asyncWrapper(
       });
     }
 
+    // 24h uses hourly buckets and 7d/30d use daily buckets; the range starts at a completed UTC bucket boundary.
     const match = {
       userId: new mongoose.Types.ObjectId(req.user?._id as string),
       monitorId: new mongoose.Types.ObjectId(id as string),
@@ -154,6 +156,7 @@ export const analyticsMonitor = asyncWrapper(
       checkedAt: { $gte: since, $lte: new Date(now) },
     };
     const [summary, hourlyTrend, latestResponseChecks] = await Promise.all([
+      // Summary pipeline: filter the owner's checks, aggregate totals and response-time statistics, then calculate uptime.
       Check.aggregate([
         { $match: rangeMatch },
         {
@@ -193,6 +196,7 @@ export const analyticsMonitor = asyncWrapper(
             rateLimited: 1,
             rateLimitedCount: "$rateLimited",
             upTimePercentage: {
+              // Uptime excludes 429 responses because they are neither a successful check nor a failed target request.
               $cond: [
                 { $gt: [{ $add: ["$success", "$failure"] }, 0] },
                 {
@@ -210,6 +214,7 @@ export const analyticsMonitor = asyncWrapper(
         },
       ]),
       Check.aggregate([
+        // Trend pipeline: group checks into fixed time buckets and return average/minimum/maximum outcomes per bucket.
         { $match: rangeMatch },
         {
           $group: {
@@ -252,6 +257,7 @@ export const analyticsMonitor = asyncWrapper(
         { $limit: bucketCount },
       ]),
       Check.aggregate([
+        // Individual-response pipeline: keep only the latest 5,000 points so the chart does not receive an unbounded result.
         { $match: rangeMatch },
         { $sort: { checkedAt: -1 } },
         { $limit: 5000 },

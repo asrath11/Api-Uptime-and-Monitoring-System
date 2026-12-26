@@ -34,6 +34,7 @@ async function requestJson(
   path: string,
   config: AxiosRequestConfig = {},
 ): Promise<unknown> {
+  // Axios errors are converted into one application error type so UI components can consistently read status and message.
   try {
     const response = await authApi.request<unknown>({
       ...config,

@@ -116,6 +116,7 @@ export default function DashboardPage() {
 
   useEffect(() => {
     const initialFetchId = window.setTimeout(() => void refreshMonitors(), 0)
+    // The dashboard polls once per minute so status data stays current without a page refresh.
     const intervalId = window.setInterval(() => void refreshMonitors(), 60_000)
     return () => {
       window.clearTimeout(initialFetchId)

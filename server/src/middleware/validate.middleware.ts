@@ -5,6 +5,7 @@ import { z } from "zod";
 
 export const validate = (schema: z.ZodType) => {
   return (req: Request, res: Response, next: NextFunction) => {
+    // Validation replaces the raw body with the schema-checked value before the controller runs.
     const result = schema.safeParse(req.body);
 
     if (!result.success) {

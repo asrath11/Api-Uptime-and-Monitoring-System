@@ -30,6 +30,7 @@ export const register = asyncWrapper(async (req: Request, res: Response) => {
 
 export const login = asyncWrapper(async (req: Request, res: Response) => {
   const { email, password, remember } = req.body as LoginInput;
+  // Password is hidden by the schema by default, so it must be explicitly selected for verification.
   const user = await User.findOne({ email }).select("+password");
   const isPasswordMatched = user && (await user.comparePassword(password));
   if (!user || !isPasswordMatched) {

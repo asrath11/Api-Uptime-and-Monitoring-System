@@ -8,6 +8,7 @@ const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || "/api").replace(
 
 export type AnalyticsRange = "24h" | "7d" | "30d";
 
+// Zod schemas verify the response shape at runtime, because valid JSON alone does not guarantee the API fields are correct.
 const monitorSchema = z.object({
   _id: z.string(),
   name: z.string(),
