@@ -116,11 +116,15 @@ export default function DashboardPage() {
 
   useEffect(() => {
     const initialFetchId = window.setTimeout(() => void refreshMonitors(), 0)
-    // The dashboard polls once per minute so status data stays current without a page refresh.
-    const intervalId = window.setInterval(() => void refreshMonitors(), 60_000)
+    const intervalId = window.setInterval(() => void refreshMonitors(), 30_000)
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === 'visible') void refreshMonitors()
+    }
+    document.addEventListener('visibilitychange', handleVisibilityChange)
     return () => {
       window.clearTimeout(initialFetchId)
       window.clearInterval(intervalId)
+      document.removeEventListener('visibilitychange', handleVisibilityChange)
     }
   }, [refreshMonitors])
 
@@ -315,7 +319,7 @@ export default function DashboardPage() {
               <p className="mt-1 text-sm text-muted-foreground">Here’s the health of your APIs at a glance.</p>
             </div>
             <p className="flex items-center gap-2 text-xs text-muted-foreground">
-              <Clock3 size={14} /> Auto-refreshes every minute
+              <Clock3 size={14} /> Auto-refreshes every 30 seconds
             </p>
           </section>
 
