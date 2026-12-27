@@ -2,6 +2,7 @@ import express from "express";
 import morgan from "morgan";
 import cookieParser from "cookie-parser";
 import cors from "cors";
+import helmet from "helmet";
 
 import authRouter from "@/features/auth/auth.route.js";
 import monitorRouter from "@/features/monitors/monitor.route.js";
@@ -20,6 +21,7 @@ app.use(
 app.use(express.json());
 app.use(cookieParser());
 app.use(morgan("dev"));
+app.use(helmet());
 
 // Feature routers keep authentication, monitor, and manual check endpoints separated.
 app.get("/api/health", (req, res) => {
