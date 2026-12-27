@@ -8,35 +8,32 @@ export function startMonitorScheduler() {
     "* * * * *",
     async () => {
       try {
-        const now = new Date(
-          Math.floor(Date.now() / 60_000) * 60_000,
-        );
+        const now = new Date(Math.floor(Date.now() / 60_000) * 60_000);
 
-        // MongoDB applies each monitor's own interval in the query, including monitors that have never been checked.
         const monitors = await Monitor.find({
           isPaused: { $ne: true },
           $or: [
-              { nextCheckAt: { $lte: now } },
-              {
-                nextCheckAt: null,
-                lastCheckedAt: null,
+            // Normal scheduling
+            { nextCheckAt: { $lte: now } },
+
+            // Never checked or scheduling fields missing
+            { lastCheckedAt: null },
+
+            // Legacy documents without nextCheckAt
+            {
+              nextCheckAt: { $exists: false },
+              $expr: {
+                $lte: [
+                  {
+                    $add: [
+                      "$lastCheckedAt",
+                      { $multiply: ["$intervalSeconds", 1000] },
+                    ],
+                  },
+                  now,
+                ],
               },
-              { nextCheckAt: { $exists: false }, lastCheckedAt: null },
-              { nextCheckAt: { $exists: false }, lastCheckedAt: { $exists: false } },
-              {
-                nextCheckAt: { $exists: false },
-                $expr: {
-                  $lte: [
-                    {
-                      $add: [
-                        "$lastCheckedAt",
-                        { $multiply: ["$intervalSeconds", 1000] },
-                      ],
-                    },
-                    now,
-                  ],
-                },
-              },
+            },
           ],
         });
 
