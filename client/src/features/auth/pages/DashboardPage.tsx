@@ -387,13 +387,13 @@ export default function DashboardPage() {
           )}
 
           {editingMonitor && (
-            <Card>
+            <Card key={editingMonitor._id}>
               <CardHeader>
                 <CardTitle className="text-base">Edit {editingMonitor.name}</CardTitle>
                 <CardDescription>Changes apply to future automated checks.</CardDescription>
               </CardHeader>
               <CardContent>
-                <form className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" onSubmit={handleSaveMonitor}>
+                <form key={editingMonitor._id} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" onSubmit={handleSaveMonitor}>
                   <FormField label="Monitor name">
                     <Input name="name" defaultValue={editingMonitor.name} maxLength={100} required />
                   </FormField>

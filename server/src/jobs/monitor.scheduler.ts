@@ -8,7 +8,9 @@ export function startMonitorScheduler() {
     "* * * * *",
     async () => {
       try {
-        const now = new Date();
+        const now = new Date(
+          Math.floor(Date.now() / 60_000) * 60_000,
+        );
 
         // MongoDB applies each monitor's own interval in the query, including monitors that have never been checked.
         const monitors = await Monitor.find({

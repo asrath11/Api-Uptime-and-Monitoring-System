@@ -19,6 +19,9 @@ export const createMonitor = asyncWrapper(
       expectedStatusCode,
     } = req.body as CreateMonitorInput;
     const userId = req.user?._id;
+    const currentMinute = new Date(
+      Math.floor(Date.now() / 60_000) * 60_000,
+    );
     const monitor = await Monitor.create({
       name,
       url,
@@ -27,7 +30,9 @@ export const createMonitor = asyncWrapper(
       timeoutSeconds,
       expectedStatusCode,
       userId,
-      nextCheckAt: new Date(Date.now() + intervalSeconds * 1000),
+      nextCheckAt: new Date(
+        currentMinute.getTime() + intervalSeconds * 1000,
+      ),
     });
     res.status(201).json({
       success: true,
@@ -84,12 +89,18 @@ export const partialUpdateMonitor = asyncWrapper(
     if (updates.isPaused === true) {
       existing.nextCheckAt = null;
     } else if (updates.isPaused === false) {
+      const currentMinute = new Date(
+        Math.floor(Date.now() / 60_000) * 60_000,
+      );
       existing.nextCheckAt = new Date(
-        Date.now() + existing.intervalSeconds * 1000,
+        currentMinute.getTime() + existing.intervalSeconds * 1000,
       );
     } else if (updates.intervalSeconds !== undefined && !existing.isPaused) {
+      const currentMinute = new Date(
+        Math.floor(Date.now() / 60_000) * 60_000,
+      );
       existing.nextCheckAt = new Date(
-        Date.now() + existing.intervalSeconds * 1000,
+        currentMinute.getTime() + existing.intervalSeconds * 1000,
       );
     }
 
@@ -294,6 +305,8 @@ export const analyticsMonitor = asyncWrapper(
           ...(summary[0] || {
             count: 0,
             avgResponseTime: 0,
+            minResponseTime: 0,
+            maxResponseTime: 0,
             success: 0,
             failure: 0,
             rateLimited: 0,

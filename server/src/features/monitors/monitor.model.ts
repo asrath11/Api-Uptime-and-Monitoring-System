@@ -41,7 +41,7 @@ const monitorSchema = new mongoose.Schema<IMonitor>(
     intervalSeconds: {
       type: Number,
       required: true,
-      min: 1,
+      min: 60,
     },
     timeoutSeconds: {
       type: Number,

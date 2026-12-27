@@ -55,8 +55,11 @@ export const createCheck = asyncWrapper(async (req: Request, res: Response) => {
   }
 
   monitor.lastCheckedAt = checkedAt;
+  const checkedMinute = new Date(
+    Math.floor(checkedAt.getTime() / 60_000) * 60_000,
+  );
   monitor.nextCheckAt = new Date(
-    checkedAt.getTime() + monitor.intervalSeconds * 1000,
+    checkedMinute.getTime() + monitor.intervalSeconds * 1000,
   );
   await monitor.save();
 
