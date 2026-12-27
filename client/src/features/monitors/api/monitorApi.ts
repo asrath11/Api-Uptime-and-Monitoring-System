@@ -82,7 +82,7 @@ export type Monitor = z.infer<typeof monitorSchema>;
 export type NewMonitor = {
   name: string;
   url: string;
-  method: Monitor["method"];
+  method: "GET" | "POST" | "PUT";
   intervalSeconds: number;
   timeoutSeconds: number;
 };

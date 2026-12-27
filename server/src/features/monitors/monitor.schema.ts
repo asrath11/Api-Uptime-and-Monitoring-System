@@ -3,7 +3,7 @@ import { z } from "zod";
 export const createMonitorSchema = z.object({
   name: z.string().trim().min(1, "Name is required").max(100),
   url: z.url("Invalid URL"),
-  method: z.enum(["GET", "POST", "PUT", "DELETE"]),
+  method: z.enum(["GET", "POST", "PUT"]),
   intervalSeconds: z
     .number()
     .int()
