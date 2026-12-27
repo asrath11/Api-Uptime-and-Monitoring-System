@@ -7,7 +7,7 @@ export const createMonitorSchema = z.object({
   intervalSeconds: z
     .number()
     .int()
-    .min(1, "Interval must be at least 1 second"),
+    .min(60, "Interval must be at least 60 seconds"),
   timeoutSeconds: z.number().int().min(1, "Timeout must be at least 1 second"),
   expectedStatusCode: z
     .number()

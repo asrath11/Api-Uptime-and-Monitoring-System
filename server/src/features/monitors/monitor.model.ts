@@ -11,6 +11,7 @@ export interface IMonitor extends Document {
   isPaused: boolean;
   currentStatus: "UP" | "DOWN" | "UNKNOWN";
   lastCheckedAt: Date | null;
+  nextCheckAt: Date | null;
 }
 
 const monitorSchema = new mongoose.Schema<IMonitor>(
@@ -63,6 +64,10 @@ const monitorSchema = new mongoose.Schema<IMonitor>(
       default: "UNKNOWN",
     },
     lastCheckedAt: {
+      type: Date,
+      default: null,
+    },
+    nextCheckAt: {
       type: Date,
       default: null,
     },

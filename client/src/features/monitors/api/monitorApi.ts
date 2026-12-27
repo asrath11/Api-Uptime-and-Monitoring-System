@@ -19,6 +19,7 @@ const monitorSchema = z.object({
   isPaused: z.boolean().default(false),
   currentStatus: z.enum(["UP", "DOWN", "UNKNOWN"]),
   lastCheckedAt: z.string().nullable(),
+  nextCheckAt: z.string().nullable().optional(),
 });
 
 const monitorListSchema = z.object({

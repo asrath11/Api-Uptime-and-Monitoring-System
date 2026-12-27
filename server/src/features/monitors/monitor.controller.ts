@@ -27,6 +27,7 @@ export const createMonitor = asyncWrapper(
       timeoutSeconds,
       expectedStatusCode,
       userId,
+      nextCheckAt: new Date(Date.now() + intervalSeconds * 1000),
     });
     res.status(201).json({
       success: true,
@@ -65,17 +66,12 @@ export const partialUpdateMonitor = asyncWrapper(
   async (req: Request, res: Response) => {
     const { id } = req.params;
     const updates = req.body as PartialUpdateMonitorInput;
+    const existing = await Monitor.findOne({
+      _id: id,
+      userId: req.user?._id,
+    });
 
-    const monitor = await Monitor.findOneAndUpdate(
-      { _id: id, userId: req.user?._id },
-      { $set: updates },
-      {
-        new: true,
-        runValidators: true,
-      },
-    );
-
-    if (!monitor) {
+    if (!existing) {
       res.status(404).json({
         success: false,
         message: "Monitor not found",
@@ -83,9 +79,25 @@ export const partialUpdateMonitor = asyncWrapper(
       return;
     }
 
+    Object.assign(existing, updates);
+
+    if (updates.isPaused === true) {
+      existing.nextCheckAt = null;
+    } else if (updates.isPaused === false) {
+      existing.nextCheckAt = new Date(
+        Date.now() + existing.intervalSeconds * 1000,
+      );
+    } else if (updates.intervalSeconds !== undefined && !existing.isPaused) {
+      existing.nextCheckAt = new Date(
+        Date.now() + existing.intervalSeconds * 1000,
+      );
+    }
+
+    await existing.save();
+
     res.status(200).json({
       success: true,
-      data: monitor,
+      data: existing,
     });
   },
 );

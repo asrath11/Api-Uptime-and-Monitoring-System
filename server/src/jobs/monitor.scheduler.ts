@@ -14,9 +14,15 @@ export function startMonitorScheduler() {
         const monitors = await Monitor.find({
           isPaused: { $ne: true },
           $or: [
-              { lastCheckedAt: null },
-              { lastCheckedAt: { $exists: false } },
+              { nextCheckAt: { $lte: now } },
               {
+                nextCheckAt: null,
+                lastCheckedAt: null,
+              },
+              { nextCheckAt: { $exists: false }, lastCheckedAt: null },
+              { nextCheckAt: { $exists: false }, lastCheckedAt: { $exists: false } },
+              {
+                nextCheckAt: { $exists: false },
                 $expr: {
                   $lte: [
                     {
@@ -56,6 +62,9 @@ export function startMonitorScheduler() {
             }
 
             activeMonitor.lastCheckedAt = checkedAt;
+            activeMonitor.nextCheckAt = new Date(
+              now.getTime() + activeMonitor.intervalSeconds * 1000,
+            );
             await activeMonitor.save();
 
             console.log(

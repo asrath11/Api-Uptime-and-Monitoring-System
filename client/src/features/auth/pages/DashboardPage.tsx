@@ -37,7 +37,7 @@ const monitorFormSchema = z.object({
   name: z.string().trim().min(1, 'Give this monitor a name.').max(100),
   url: z.url('Enter a valid URL, including https://.'),
   method: z.enum(['GET', 'POST', 'PUT', 'DELETE']),
-  intervalSeconds: z.coerce.number().int().min(1),
+  intervalSeconds: z.coerce.number().int().min(60, 'Check interval must be at least 60 seconds'),
   timeoutSeconds: z.coerce.number().int().min(1),
 })
 
@@ -369,7 +369,7 @@ export default function DashboardPage() {
                     </select>
                   </FormField>
                   <FormField label="Check interval (sec)">
-                    <Input name="intervalSeconds" type="number" min="1" defaultValue="60" required />
+                    <Input name="intervalSeconds" type="number" min="60" defaultValue="60" required />
                   </FormField>
                   <FormField label="Timeout (sec)">
                     <Input name="timeoutSeconds" type="number" min="1" defaultValue="10" required />
@@ -413,7 +413,7 @@ export default function DashboardPage() {
                     </select>
                   </FormField>
                   <FormField label="Check interval (seconds)">
-                    <Input name="intervalSeconds" type="number" min="1" defaultValue={editingMonitor.intervalSeconds} required />
+                    <Input name="intervalSeconds" type="number" min="60" defaultValue={editingMonitor.intervalSeconds} required />
                   </FormField>
                   <FormField label="Timeout (seconds)">
                     <Input name="timeoutSeconds" type="number" min="1" defaultValue={editingMonitor.timeoutSeconds} required />
