@@ -75,8 +75,8 @@ export function CheckOutcomesChart({
               fontSize={11}
             />
             <Tooltip
-              labelFormatter={(_, payload) =>
-                formatOutcomeBucketTime(payload?.[0]?.payload?.timestamp, range)
+              labelFormatter={(_, data) =>
+                formatOutcomeBucketTime(data?.[0]?.payload?.timestamp, range)
               }
               contentStyle={tooltipContentStyle}
             />
